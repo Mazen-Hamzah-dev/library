@@ -36,7 +36,7 @@ class CategoryController extends Controller
         $category->save();
         return ResponseHelper::success("تمت إضافة الصنف" , $category);
     }
-
+       
     
 
     /**
@@ -48,7 +48,7 @@ class CategoryController extends Controller
             'name' => "required|max:50|unique:categories,name,$id"
         ]);
 
-        $category = Category::find($id);
+        $category = Category::find($id);    
         $category->name = $request->name;
         $category->save();
         return ResponseHelper::success("تم تعديل الصنف" , $category);

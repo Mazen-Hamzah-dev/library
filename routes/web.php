@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\Api\BookController;
 use App\Models\Author;
 use App\Models\Book;
 use App\Models\Category;
@@ -22,6 +22,7 @@ Route::get('1-m-parent/{book}', function (Book $book) {
 Route::get('test', function () {
     $book = Book::find(8);
     Category::find(5)->books()->save($book);
+   
 });
 Route::get('with', function () {
     $categories = Category::with('books')->get();
@@ -84,3 +85,8 @@ Route::get('detach/{author}', function (Author $author) {
     $author->books()->detach(5);
     return $author->load('books');
 });
+
+
+
+
+

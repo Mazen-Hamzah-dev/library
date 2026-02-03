@@ -14,7 +14,7 @@ class BookSeeder extends Seeder
     public function run(): void
     {
         $book = [
-            "ISBN" => "1112223334445",
+            "ISBN" => "112",
             "title" => "تيسير الأمور في ملء القدور",
             "price" => 1,
             "mortgage" => 10,

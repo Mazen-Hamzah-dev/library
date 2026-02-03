@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\BookController;
+use App\Http\Controllers\AuthorController;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +25,12 @@ Route::post('categories' , [CategoryController::class,  'store']);
 Route::put('categories/{identifier}' , [CategoryController::class,  'update']);
 Route::delete('categories/{id}' , [CategoryController::class,  'destroy']);
 
+
+// Route::get('authors' , ['App\Http\Controllers\AuthorController' , 'index']);
+Route::get('authors' , [AuthorController::class,  'index']);
+Route::post('authors' , [AuthorController::class,  'store']);
+Route::put('authors/{identifier}' , [AuthorController::class,  'update']);
+Route::delete('authors/{id}' , [AuthorController::class,  'destroy']);
 
 // Route::apiResource('books' , BookController::class)->except('show');
 // Route::apiResource('books' , BookController::class)->only('index' ,'show');

@@ -9,18 +9,17 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+    public function up()
     {
         Schema::create('books', function (Blueprint $table) {
             $table->id();
-            $table->char('ISBN' , 13)->unique();
-            $table->string('title' , 70)->index() ;
-            $table->decimal('price', 4, 2)->default(0);
+            $table->string('title');
+            $table->string('ISBN')->unique();
+            $table->decimal('price', 8, 2) ->default(0);
             $table->decimal('mortgage' , 6,2 )->comment('restored when returned');
-            $table->date('authorship_date')->nullable();
-            // $table->unsignedBigInteger('category_id');
-            $table->foreignId('category_id');
-            $table->foreign('category_id')->references('id')->on('categories');
+            $table->integer('count');
+            $table->boolean('available')->default(true);
+            $table->foreignId('category_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

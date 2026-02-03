@@ -9,8 +9,9 @@ class Author extends Model
 {
     use HasFactory;
     public $timestamps = false;
+    protected $fillable = ['author_name'];
     
-    function books(){
+    public  function books(){
         return $this->belongsToMany(Book::class );
     }
 }
